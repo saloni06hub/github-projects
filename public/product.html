@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Gallery — Artwork Details</title>
+  <meta name="description" content="Artwork details with pricing, artist info, checkout options and rating." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/product.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__name">Artwork details</div>
+          <div class="brand__tag">Price • Painter • Checkout</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions" style="display:flex; gap:10px;">
+        <a class="btn btn--ghost" href="/reference.html">Back to references</a>
+        <a class="btn btn--ghost" href="/">Back to shop</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="product">
+    <section class="container product__inner">
+      <div class="product__media">
+        <div class="product__frame">
+          <img id="artImage" class="product__image" alt="" />
+        </div>
+      </div>
+
+      <aside class="product__panel" aria-label="Artwork purchase panel">
+        <h1 id="artTitle" class="product__title">Artwork</h1>
+
+        <div class="product__meta">
+          <div class="product__chip">
+            <div class="kicker">Painter</div>
+            <div id="artArtist" class="product__value">—</div>
+          </div>
+          <div class="product__chip">
+            <div class="kicker">Price</div>
+            <div id="artPrice" class="product__value">—</div>
+          </div>
+          <div class="product__chip">
+            <div class="kicker">Rating</div>
+            <div id="artRating" class="product__value">—</div>
+          </div>
+        </div>
+
+        <div class="product__desc">
+          <div class="kicker">Description</div>
+          <p id="artDescription" class="product__text"></p>
+        </div>
+
+        <div class="product__checkout">
+          <div class="kicker">Checkout options</div>
+
+          <label class="product__option">
+            <input type="radio" name="checkout" value="Contact the painter" checked>
+            <span>Contact the painter (recommended)</span>
+          </label>
+          <label class="product__option">
+            <input type="radio" name="checkout" value="Local pickup">
+            <span>Local pickup</span>
+          </label>
+          <label class="product__option">
+            <input type="radio" name="checkout" value="Cash on delivery">
+            <span>Cash on delivery</span>
+          </label>
+
+          <div class="product__actions">
+            <button id="checkoutBtn" class="btn btn--primary" type="button">Checkout</button>
+            <button id="referenceBtn" class="btn btn--ghost" type="button">Reference</button>
+            <button id="copyBtn" class="btn btn--ghost" type="button">Copy details</button>
+          </div>
+
+          <div id="checkoutNote" class="product__note" role="status" aria-live="polite"></div>
+        </div>
+
+        <p class="product__fine">
+          This is a demo product page. You can replace these “reference” items with real uploads from the home page.
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/product.js"></script>
+</body>
+</html>

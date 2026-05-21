@@ -1,0 +1,146 @@
+[
+  {
+    "id": "seed_1",
+    "title": "Study No. 1",
+    "artist": "Featured Artist",
+    "price": "180.00",
+    "imageUrl": "/reference/Image1.jpeg",
+    "createdAt": 1735171200000
+  },
+  {
+    "id": "seed_2",
+    "title": "Charcoal Gesture",
+    "artist": "Featured Artist",
+    "price": "220.00",
+    "imageUrl": "/reference/image7.jpeg",
+    "createdAt": 1735171300000
+  },
+  {
+    "id": "seed_3",
+    "title": "Ink & Light",
+    "artist": "Featured Artist",
+    "price": "260.00",
+    "imageUrl": "/reference/image8.jpeg",
+    "createdAt": 1735171400000
+  },
+  {
+    "id": "seed_4",
+    "title": "Linework Composition",
+    "artist": "Featured Artist",
+    "price": "300.00",
+    "imageUrl": "/reference/image10.jpeg",
+    "createdAt": 1735171500000
+  },
+  {
+    "id": "seed_5",
+    "title": "Warm Tones Sketch",
+    "artist": "Featured Artist",
+    "price": "340.00",
+    "imageUrl": "/reference/image14.jpeg",
+    "createdAt": 1735171600000
+  },
+  {
+    "id": "ref_1766737761157_92bc7dd2a2f54",
+    "title": "image11",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image11.jpeg",
+    "createdAt": 1766737761157
+  },
+  {
+    "id": "ref_1766737761157_03dd6a284c119",
+    "title": "image12",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image12.jpeg",
+    "createdAt": 1766737761158
+  },
+  {
+    "id": "ref_1766737761157_f426d2ca8f1b",
+    "title": "image13",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image13.jpeg",
+    "createdAt": 1766737761159
+  },
+  {
+    "id": "ref_1766737761157_aa7694bb1aaf3",
+    "title": "image15",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image15.jpeg",
+    "createdAt": 1766737761160
+  },
+  {
+    "id": "ref_1766737761157_c76efd327d288",
+    "title": "image16",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image16.jpeg",
+    "createdAt": 1766737761161
+  },
+  {
+    "id": "ref_1766737761157_5a3a0e6e44a2b",
+    "title": "image17",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image17.jpeg",
+    "createdAt": 1766737761162
+  },
+  {
+    "id": "ref_1766737761157_1b30410cc9f9d",
+    "title": "image18",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image18.jpeg",
+    "createdAt": 1766737761163
+  },
+  {
+    "id": "ref_1766737761157_54d1722bb63b9",
+    "title": "Image2",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/Image2.jpeg",
+    "createdAt": 1766737761164
+  },
+  {
+    "id": "ref_1766737761157_c7752b11287fa",
+    "title": "Image3",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/Image3.jpeg",
+    "createdAt": 1766737761165
+  },
+  {
+    "id": "ref_1766737761157_6bebe1f09fe25",
+    "title": "image4",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image4.jpeg",
+    "createdAt": 1766737761166
+  },
+  {
+    "id": "ref_1766737761157_14ef8370e23f8",
+    "title": "image5",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image5.jpeg",
+    "createdAt": 1766737761167
+  },
+  {
+    "id": "ref_1766737761157_5033025e6ebeb",
+    "title": "image6",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image6.jpeg",
+    "createdAt": 1766737761168
+  },
+  {
+    "id": "ref_1766737761157_1f9c56b681ebc",
+    "title": "image9",
+    "artist": "Reference Collection",
+    "price": "0.00",
+    "imageUrl": "/reference/image9.jpeg",
+    "createdAt": 1766737761169
+  }
+]

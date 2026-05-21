@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Gallery — Sell Your Art</title>
+  <meta name="description" content="A minimal, modern online art gallery where artists can upload artworks and visitors can browse details." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__name">Studio Gallery</div>
+          <div class="brand__tag">Elegant, display‑ready art marketplace</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button id="openUpload" class="btn btn--primary" type="button">Upload artwork</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title">A calm space for bold work.</h1>
+          <p class="hero__lead">
+            Upload your drawing or digital art, set a title and price, and display it like a gallery.
+            Visitors can browse, open details, and see artist + pricing at a glance.
+          </p>
+
+          <div class="hero__stats" aria-label="Live site stats">
+            <div class="stat">
+              <div class="stat__label">Artworks</div>
+              <div id="statArtworks" class="stat__value">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Reference images</div>
+              <div id="statReferences" class="stat__value">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Status</div>
+              <div id="statStatus" class="stat__value">Ready</div>
+            </div>
+          </div>
+
+          <div class="hero__cta">
+            <button id="openUpload2" class="btn btn--primary" type="button">Upload your first piece</button>
+            <button id="scrollGallery" class="btn btn--ghost" type="button">Browse gallery</button>
+          </div>
+          <p class="hero__note">Tip: Images are stored locally in <span class="mono">/uploads</span>.</p>
+        </div>
+
+        <div class="hero__refs" aria-label="Reference style collage">
+          <!-- We use your provided reference images as inspiration and as a subtle collage.
+               They are served read-only at /reference/... by the backend. -->
+          <div class="collageStage" id="collageStage" role="img" aria-label="Reference collage">
+            <div class="collageFace collageFace--front" id="collageFront" aria-hidden="true"></div>
+            <div class="collageFace collageFace--back" id="collageBack" aria-hidden="true"></div>
+          </div>
+          <div class="collage__hint">Inspired by your sketches</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallerySection" class="gallery" hidden>
+      <div class="container">
+        <div class="gallery__bar">
+          <h2 class="gallery__title">Gallery</h2>
+          <div class="gallery__meta">
+            <span id="count" class="pill">0 artworks</span>
+            <button id="refresh" class="btn btn--small btn--ghost" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div id="grid" class="grid" aria-label="Artwork gallery"></div>
+
+        <div id="empty" class="empty" hidden>
+          <div class="empty__card">
+            <h3 class="empty__title">No artworks yet</h3>
+            <p class="empty__text">Upload the first piece to start your gallery.</p>
+            <button id="openUpload3" class="btn btn--primary" type="button">Upload artwork</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Upload dialog -->
+  <dialog id="uploadDialog" class="dialog">
+    <form id="uploadForm" class="dialog__panel" method="dialog">
+      <div class="dialog__header">
+        <div>
+          <h3 class="dialog__title">Upload artwork</h3>
+          <p class="dialog__subtitle">Add an image, title, artist name, and price.</p>
+        </div>
+        <button id="closeUpload" class="iconbtn" type="button" aria-label="Close upload dialog">×</button>
+      </div>
+
+      <div class="form">
+        <label class="field">
+          <span class="field__label">Artwork image</span>
+          <input id="image" name="image" type="file" accept="image/*" required />
+          <span class="field__hint">JPG/PNG/WebP recommended. Max 8MB.</span>
+        </label>
+
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Artwork title</span>
+            <input id="title" name="title" type="text" placeholder="e.g., Quiet Afternoon" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Artist name</span>
+            <input id="artist" name="artist" type="text" placeholder="e.g., Amina K." required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Price (USD)</span>
+          <input id="price" name="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="250" required />
+        </label>
+
+        <div class="form__actions">
+          <button id="submitUpload" class="btn btn--primary" type="submit">Upload</button>
+          <button class="btn btn--ghost" type="button" id="cancelUpload">Cancel</button>
+        </div>
+
+        <div id="uploadError" class="form__error" role="alert" hidden></div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Artwork detail dialog -->
+  <dialog id="detailDialog" class="dialog">
+    <div class="dialog__panel dialog__panel--wide">
+      <div class="dialog__header">
+        <div>
+          <h3 id="detailTitle" class="dialog__title">Artwork</h3>
+          <p id="detailMeta" class="dialog__subtitle">Artist • Price</p>
+        </div>
+        <button id="closeDetail" class="iconbtn" type="button" aria-label="Close artwork details">×</button>
+      </div>
+
+      <div class="detail">
+        <div class="detail__imageWrap">
+          <img id="detailImage" class="detail__image" alt="" />
+        </div>
+
+        <div class="detail__info">
+          <div class="detail__block">
+            <div class="kicker">Artist</div>
+            <div id="detailArtist" class="detail__value">—</div>
+          </div>
+          <div class="detail__block">
+            <div class="kicker">Price</div>
+            <div id="detailPrice" class="detail__value">—</div>
+          </div>
+          <div class="detail__block">
+            <div class="kicker">Rating</div>
+            <div class="detail__value">
+              <span id="detailRatingStars" class="ratingStars" aria-hidden="true">★★★★★</span>
+              <span id="detailRating" class="mono">—</span>
+            </div>
+          </div>
+
+          <div class="detail__block">
+            <div class="kicker">Payment mode</div>
+            <div class="pay" role="group" aria-label="Choose payment mode">
+              <label class="pay__opt"><input type="radio" name="payMode" value="UPI" checked> <span>UPI</span></label>
+              <label class="pay__opt"><input type="radio" name="payMode" value="Card"> <span>Card</span></label>
+              <label class="pay__opt"><input type="radio" name="payMode" value="Cash on delivery"> <span>Cash on delivery</span></label>
+            </div>
+          </div>
+
+          <div class="detail__block">
+            <div class="kicker">Delivery address</div>
+            <label class="field" style="margin: 0;">
+              <span class="field__label" style="font-weight: 600;">Address</span>
+              <textarea id="detailAddress" rows="3" placeholder="House/Street, City, State, Pincode"></textarea>
+              <span class="field__hint">Demo only — this does not send data anywhere.</span>
+            </label>
+          </div>
+
+          <div class="detail__actions">
+            <a id="detailOpenProduct" class="btn btn--ghost" href="/product.html">Open full details</a>
+            <button id="detailCheckout" class="btn btn--primary" type="button">Checkout</button>
+          </div>
+          <div id="detailCheckoutNote" class="detail__note" role="status" aria-live="polite"></div>
+
+          <div class="detail__block">
+            <div class="kicker">Shareable link</div>
+            <div class="detail__value mono">(coming from this device)</div>
+          </div>
+          <p class="detail__note">
+            This is a demo checkout UI. For real payments, you’d connect a payment gateway + database.
+          </p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <div class="footer__brand">Studio Gallery</div>
+        <div class="footer__small">Minimal, gallery-like layout for selling artwork.</div>
+      </div>
+      <div class="footer__right">
+        <a class="footer__link" href="/reference/image7.jpeg" target="_blank" rel="noreferrer">View reference image</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

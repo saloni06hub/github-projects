@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Gallery — Web References</title>
+  <meta name="description" content="Similar reference images from the web (Wikimedia Commons)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/web-reference.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__name">Web references</div>
+          <div class="brand__tag">Similar images (Wikimedia Commons)</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions" style="display:flex; gap:10px;">
+        <a class="btn btn--ghost" id="backLink" href="/">Back</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="webref">
+    <section class="container">
+      <div class="webref__bar">
+        <div>
+          <h1 class="webref__title">Similar images</h1>
+          <p class="webref__sub">Showing results for: <span class="mono" id="queryLabel">—</span></p>
+        </div>
+
+        <form id="searchForm" class="webref__search" autocomplete="off">
+          <input id="q" name="q" type="search" placeholder="Search web references…" />
+          <button class="btn btn--primary" type="submit">Search</button>
+        </form>
+      </div>
+
+      <div id="webStatus" class="status" role="status" aria-live="polite"></div>
+
+      <div id="webGrid" class="grid" aria-label="Web reference results"></div>
+
+      <div id="webEmpty" class="empty" hidden>
+        <div class="empty__card">
+          <h3 class="empty__title">No results found</h3>
+          <p class="empty__text">Try a shorter query (e.g., “portrait”, “flower”, “Krishna”, “eye”).</p>
+        </div>
+      </div>
+
+      <div class="webref__note">
+        <div class="empty__card" style="border-style: solid;">
+          <h3 class="empty__title">About these results</h3>
+          <p class="empty__text">
+            Results are fetched from Wikimedia Commons (public media repository). Each card links to the source page
+            where you can view license/author information.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/web-reference.js"></script>
+</body>
+</html>

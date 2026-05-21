@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Gallery — Reference Gallery</title>
+  <meta name="description" content="Browse your local reference images from the art gallery folder." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__name">Reference Gallery</div>
+          <div class="brand__tag">Images from your <span class="mono">art gallery/</span> folder</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions" style="display:flex; gap:10px;">
+        <a class="btn btn--ghost" href="/">Back to shop</a>
+        <button id="importAll" class="btn btn--primary" type="button">Import all to gallery</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="gallery" style="padding-top: 26px;">
+      <div class="container">
+        <div class="gallery__bar">
+          <h2 class="gallery__title">Your reference images</h2>
+          <div class="gallery__meta">
+            <span id="refCount" class="pill">18 images</span>
+            <button id="refRefresh" class="btn btn--small btn--ghost" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div class="status" id="refStatus" role="status" aria-live="polite"></div>
+
+        <div id="refGrid" class="grid" aria-label="Reference image grid">
+          <!-- Static fallback: show all images from your `art gallery/` folder.
+               The JS will still refresh this list from /api/references when available. -->
+
+          <a class="card" href="/product.html?img=%2Freference%2FImage1.jpeg&amp;title=Girl%20with%20Cap" aria-label="Preview Girl with Cap">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/Image1.jpeg" alt="Image1" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Girl with Cap</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2FImage2.jpeg&amp;title=Hair%20bun" aria-label="Preview Hair bun">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/Image2.jpeg" alt="Image2" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Hair bun</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2FImage3.jpeg&amp;title=By%20cycle" aria-label="Preview By cycle">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/Image3.jpeg" alt="Image3" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">By cycle</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage4.jpeg&amp;title=HeadPhone%20Girl" aria-label="Preview HeadPhone Girl">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image4.jpeg" alt="image4" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">HeadPhone Girl</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage5.jpeg&amp;title=Krishna" aria-label="Preview Krishna">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image5.jpeg" alt="image5" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Krishna</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage6.jpeg&amp;title=Flower%20Shop" aria-label="Preview Flower Shop">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image6.jpeg" alt="image6" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Flower Shop</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage7.jpeg&amp;title=Paint1" aria-label="Preview Paint1">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image7.jpeg" alt="image7" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Paint1</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage8.jpeg&amp;title=Paint2" aria-label="Preview Paint2">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image8.jpeg" alt="image8" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Paint2</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage9.jpeg&amp;title=OneLOOK" aria-label="Preview OneLOOK">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image9.jpeg" alt="image9" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">OneLOOK</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage10.jpeg&amp;title=Eye%20connection" aria-label="Preview Eye connection">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image10.jpeg" alt="image10" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Eye connection</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage11.jpeg&amp;title=Peace%20of%20Home" aria-label="Preview Peace of Home">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image11.jpeg" alt="image11" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Peace of Home</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage12.jpeg&amp;title=Krishna%20with%20peacock%20feathers" aria-label="Preview Krishna with peacock feathers">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image12.jpeg" alt="image12" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Krishna with peacock feathers</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage13.jpeg&amp;title=Makhan%20pot" aria-label="Preview Makhan pot">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image13.jpeg" alt="image13" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Makhan pot</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage14.jpeg&amp;title=Hand%20catching%20butterfly" aria-label="Preview Hand catching butterfly">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image14.jpeg" alt="image14" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Hand catching butterfly</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage15.jpeg&amp;title=EYE" aria-label="Preview EYE">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image15.jpeg" alt="image15" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">EYE</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage16.jpeg&amp;title=SOle%20EYE" aria-label="Preview SOle EYE">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image16.jpeg" alt="image16" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">SOle EYE</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage17.jpeg&amp;title=Hair%20breds" aria-label="Preview Hair breds">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image17.jpeg" alt="image17" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">Hair breds</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+
+          <a class="card" href="/product.html?img=%2Freference%2Fimage18.jpeg&amp;title=couples%20friends" aria-label="Preview couples friends">
+            <div class="card__imageWrap"><img class="card__image" src="/reference/image18.jpeg" alt="image18" loading="lazy"></div>
+            <div class="card__body"><h3 class="card__title">couples friends</h3><p class="card__sub"><span>Reference</span><span class="card__price">Preview</span></p></div>
+          </a>
+        </div>
+
+        <div id="refEmpty" class="empty" hidden>
+          <div class="empty__card">
+            <h3 class="empty__title">No reference images found</h3>
+            <p class="empty__text">Add images to the <span class="mono">art gallery/</span> folder and refresh.</p>
+          </div>
+        </div>
+
+        <div class="empty" style="margin-top: 14px;">
+          <div class="empty__card" style="border-style: solid;">
+            <h3 class="empty__title">What does “Import” mean?</h3>
+            <p class="empty__text">
+              Importing copies your reference image into the site’s artwork list (it stays stored locally).
+              Imported items are given a price of <span class="mono">$0.00</span> and can be replaced later by real uploads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/reference.js"></script>
+</body>
+</html>
